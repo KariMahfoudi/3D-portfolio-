@@ -1147,12 +1147,47 @@ function initPortfolioLogo() {
     animateContact();
 }
 
+function initScrollEffects() {
+    const homeView = document.getElementById('home-view');
+    const skillsSection = document.querySelector('.skills');
+    const skillsList = document.querySelector('.Skills-list');
+
+    function updateHomeStickyTop() {
+        if (!homeView) return;
+        const offset = Math.min(0, window.innerHeight - homeView.offsetHeight);
+        homeView.style.top = offset + 'px';
+    }
+    updateHomeStickyTop();
+    window.addEventListener('resize', updateHomeStickyTop);
+
+    if (!skillsSection || !skillsList) return;
+    if (skillsList.dataset.wheelInitialized) return;
+    skillsList.dataset.wheelInitialized = 'true';
+
+    skillsSection.addEventListener('wheel', (e) => {
+        const maxScroll = skillsList.scrollWidth - skillsList.clientWidth;
+        if (maxScroll <= 0) return;
+
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (delta === 0) return;
+
+        const atStart = skillsList.scrollLeft <= 1;
+        const atEnd = skillsList.scrollLeft >= maxScroll - 1;
+
+        if ((delta > 0 && !atEnd) || (delta < 0 && !atStart)) {
+            e.preventDefault();
+            skillsList.scrollLeft += delta;
+        }
+    }, { passive: false });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     initAvatar();
     initMintSnapLogo();
     initPortfolioLogo();
     initCalculatorLogo();
     initUnoFlipLogo();
+    initScrollEffects();
 });
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
@@ -1161,4 +1196,5 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
     initPortfolioLogo();
     initCalculatorLogo();
     initUnoFlipLogo();
+    initScrollEffects();
 }
