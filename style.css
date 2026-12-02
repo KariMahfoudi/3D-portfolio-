@@ -622,6 +622,105 @@ body::before {
     }
 }
 
+.about-section {
+    width: auto;
+    margin: 64px 44px 80px 44px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    border: 1px solid var(--line-color);
+    background-color: var(--bg-light);
+    transition: border-color 0.25s ease;
+}
+
+.about-grid:hover {
+    border-color: var(--accent-orange);
+}
+
+.about-card {
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+}
+
+.about-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.about-tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent-orange);
+    border: 1.5px solid var(--accent-orange);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.about-name {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-dark);
+}
+
+.about-bio {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    max-width: 72ch;
+    opacity: 0.88;
+}
+
+.about-specs {
+    border-left: 1px solid var(--line-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.spec-item {
+    flex: 1;
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    transition: background-color 0.25s ease;
+}
+
+.spec-item:not(:last-child) {
+    border-bottom: 1px solid var(--line-color);
+}
+
+.spec-item:hover {
+    background-color: #ededed;
+}
+
+.spec-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent-orange);
+}
+
+.spec-value {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
 .contact-section {
     width: auto;
     margin: 64px 44px 80px 44px;
@@ -676,8 +775,16 @@ body::before {
         right: 16px;
         background-size: 50% 100%, 100% 200px;
     }
+    .about-section,
     .contact-section {
         margin: 40px 16px 60px 16px;
+    }
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-specs {
+        border-left: none;
+        border-top: 1px solid var(--line-color);
     }
     .social-grid {
         grid-template-columns: repeat(2, 1fr);
