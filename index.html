@@ -6,7 +6,30 @@
     <title>3D Workspace Portfolio</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="intro-active">
+  <div id="tv-intro-overlay" class="tv-intro-overlay" role="dialog" aria-label="Portfolio Intro">
+    <div class="tv-intro-backdrop"></div>
+    <div class="tv-intro-frame" id="tv-intro-frame">
+      <div class="tv-intro-screen">
+        <div class="tv-scanlines"></div>
+        <div class="tv-crt-beam" id="tv-crt-beam"></div>
+        <div class="tv-hud-corner tv-tl"></div>
+        <div class="tv-hud-corner tv-tr"></div>
+        <div class="tv-hud-corner tv-bl"></div>
+        <div class="tv-hud-corner tv-br"></div>
+        <div class="tv-intro-content" id="tv-intro-content">
+          <span class="tv-status">SYSTEM STANDBY // KAREEM MAHF</span>
+          <button id="tv-turn-on-btn" class="tv-power-btn" type="button">
+            <svg viewBox="0 0 24 24" class="tv-power-icon" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 3v9"></path>
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+            </svg>
+            <span>TURN ON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
   <header class="top-bar"> 
     <div class="nav-brand">
         <img src="pics/k-logo.png" alt="K Logo" class="nav-logo">

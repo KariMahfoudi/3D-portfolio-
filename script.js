@@ -7,7 +7,12 @@ function initAvatar() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 5.6);
+    const defaultCameraZ = 5.6;
+    let targetCameraZ = document.body.classList.contains('intro-active') ? 1.85 : defaultCameraZ;
+    camera.position.set(0, 0, targetCameraZ);
+    window.triggerAvatarCameraPullback = () => {
+        targetCameraZ = defaultCameraZ;
+    };
 
     const renderer = new THREE.WebGLRenderer({
         canvas: canvas,
@@ -304,6 +309,7 @@ function initAvatar() {
         const elapsedTime = clock.getElapsedTime();
 
         const bobY = Math.sin(elapsedTime * 1.8) * 0.045;
+        camera.position.z += (targetCameraZ - camera.position.z) * 0.065;
         headGroup.position.set(headX, -0.05 + bobY, 0);
 
         if (isHovered) {
@@ -1181,7 +1187,59 @@ function initScrollEffects() {
     }, { passive: false });
 }
 
+function initTvIntro() {
+    const overlay = document.getElementById('tv-intro-overlay');
+    const frame = document.getElementById('tv-intro-frame');
+    const turnOnBtn = document.getElementById('tv-turn-on-btn');
+    const avatarContainer = document.querySelector('.avatar-container');
+    if (!overlay || !frame || !turnOnBtn) return;
+    if (overlay.dataset.initialized) return;
+    overlay.dataset.initialized = 'true';
+
+    window.scrollTo(0, 0);
+
+    turnOnBtn.addEventListener('click', () => {
+        if (overlay.classList.contains('is-powering')) return;
+        turnOnBtn.disabled = true;
+        overlay.classList.add('is-powering');
+
+        setTimeout(() => {
+            if (typeof window.triggerAvatarCameraPullback === 'function') {
+                window.triggerAvatarCameraPullback();
+            }
+
+            let tx = 0;
+            let ty = 0;
+            let sx = 0.22;
+            let sy = 0.22;
+
+            if (avatarContainer) {
+                const rect = avatarContainer.getBoundingClientRect();
+                const targetCenterX = window.innerWidth / 2;
+                const targetCenterY = rect.top + rect.height / 2;
+                const viewCenterX = window.innerWidth / 2;
+                const viewCenterY = window.innerHeight / 2;
+                tx = targetCenterX - viewCenterX;
+                ty = targetCenterY - viewCenterY;
+                sx = Math.max(0.16, 260 / window.innerWidth);
+                sy = Math.max(0.16, 175 / window.innerHeight);
+            }
+
+            overlay.classList.add('is-transitioning');
+            frame.style.borderRadius = '26px';
+            frame.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sx}, ${sy})`;
+            frame.style.opacity = '0';
+
+            setTimeout(() => {
+                document.body.classList.remove('intro-active');
+                overlay.style.display = 'none';
+            }, 1100);
+        }, 360);
+    });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+    initTvIntro();
     initAvatar();
     initMintSnapLogo();
     initPortfolioLogo();
@@ -1191,6 +1249,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initTvIntro();
     initAvatar();
     initMintSnapLogo();
     initPortfolioLogo();
