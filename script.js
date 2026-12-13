@@ -8,10 +8,13 @@ function initAvatar() {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
     const defaultCameraZ = 5.6;
-    let targetCameraZ = document.body.classList.contains('intro-active') ? 1.85 : defaultCameraZ;
+    const introActive = document.body.classList.contains('intro-active');
+    let targetCameraZ = introActive ? 2.9 : defaultCameraZ;
+    let targetCameraX = 0;
     camera.position.set(0, 0, targetCameraZ);
     window.triggerAvatarCameraPullback = () => {
         targetCameraZ = defaultCameraZ;
+        targetCameraX = 0;
     };
 
     const renderer = new THREE.WebGLRenderer({
@@ -237,7 +240,7 @@ function initAvatar() {
         const rect = container.getBoundingClientRect();
         const pageCenterX = window.innerWidth / 2;
         const ndcX = ((pageCenterX - rect.left) / rect.width) * 2 - 1;
-        const halfH = camera.position.z * Math.tan((camera.fov * Math.PI / 180) / 2);
+        const halfH = defaultCameraZ * Math.tan((camera.fov * Math.PI / 180) / 2);
         const halfW = halfH * camera.aspect;
 
         headX = ndcX * halfW;
@@ -245,9 +248,41 @@ function initAvatar() {
 
         const scale = window.innerWidth <= 768 ? 0.92 : 1.18;
         headGroup.scale.set(scale, scale, scale);
+
+        if (document.body.classList.contains('intro-active')) {
+            camera.position.x = headX;
+            targetCameraX = headX;
+        }
     }
     resize();
     window.addEventListener('resize', resize);
+
+    window.getRobotScreenRect = () => {
+        const rect = container.getBoundingClientRect();
+        const scale = window.innerWidth <= 768 ? 0.92 : 1.18;
+        const halfW = (2.08 * scale) / 2;
+        const halfH = (1.38 * scale) / 2;
+        const zFront = 0.579 * scale;
+
+        const restCam = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+        restCam.position.set(0, 0, defaultCameraZ);
+        restCam.updateMatrixWorld();
+
+        const tl = new THREE.Vector3(headX - halfW, -0.05 + halfH, zFront).project(restCam);
+        const br = new THREE.Vector3(headX + halfW, -0.05 - halfH, zFront).project(restCam);
+
+        const left = rect.left + ((tl.x + 1) / 2) * rect.width;
+        const top = rect.top + ((1 - tl.y) / 2) * rect.height;
+        const right = rect.left + ((br.x + 1) / 2) * rect.width;
+        const bottom = rect.top + ((1 - br.y) / 2) * rect.height;
+
+        return {
+            left,
+            top,
+            width: right - left,
+            height: bottom - top
+        };
+    };
 
     let targetRotX = 0;
     let targetRotY = 0;
@@ -309,7 +344,8 @@ function initAvatar() {
         const elapsedTime = clock.getElapsedTime();
 
         const bobY = Math.sin(elapsedTime * 1.8) * 0.045;
-        camera.position.z += (targetCameraZ - camera.position.z) * 0.065;
+        camera.position.z += (targetCameraZ - camera.position.z) * 0.075;
+        camera.position.x += (targetCameraX - camera.position.x) * 0.075;
         headGroup.position.set(headX, -0.05 + bobY, 0);
 
         if (isHovered) {
@@ -1208,33 +1244,33 @@ function initTvIntro() {
                 window.triggerAvatarCameraPullback();
             }
 
-            let tx = 0;
-            let ty = 0;
-            let sx = 0.22;
-            let sy = 0.22;
-
-            if (avatarContainer) {
-                const rect = avatarContainer.getBoundingClientRect();
-                const targetCenterX = window.innerWidth / 2;
-                const targetCenterY = rect.top + rect.height / 2;
-                const viewCenterX = window.innerWidth / 2;
-                const viewCenterY = window.innerHeight / 2;
-                tx = targetCenterX - viewCenterX;
-                ty = targetCenterY - viewCenterY;
-                sx = Math.max(0.16, 260 / window.innerWidth);
-                sy = Math.max(0.16, 175 / window.innerHeight);
-            }
-
             overlay.classList.add('is-transitioning');
-            frame.style.borderRadius = '26px';
-            frame.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sx}, ${sy})`;
+
+            if (typeof window.getRobotScreenRect === 'function') {
+                const target = window.getRobotScreenRect();
+                const pad = 6;
+                frame.style.left = (target.left - pad) + 'px';
+                frame.style.top = (target.top - pad) + 'px';
+                frame.style.width = (target.width + pad * 2) + 'px';
+                frame.style.height = (target.height + pad * 2) + 'px';
+                frame.style.padding = pad + 'px';
+                frame.style.borderRadius = '22px';
+            } else if (avatarContainer) {
+                const rect = avatarContainer.getBoundingClientRect();
+                frame.style.left = (window.innerWidth / 2 - 130) + 'px';
+                frame.style.top = (rect.top + rect.height / 2 - 88) + 'px';
+                frame.style.width = '260px';
+                frame.style.height = '176px';
+                frame.style.padding = '6px';
+                frame.style.borderRadius = '22px';
+            }
             frame.style.opacity = '0';
 
             setTimeout(() => {
                 document.body.classList.remove('intro-active');
                 overlay.style.display = 'none';
-            }, 1100);
-        }, 360);
+            }, 1220);
+        }, 280);
     });
 }
 

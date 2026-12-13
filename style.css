@@ -787,7 +787,7 @@ body.intro-active {
     position: absolute;
     inset: 0;
     background-color: #0b0b0d;
-    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tv-intro-overlay.is-transitioning .tv-intro-backdrop {
@@ -795,7 +795,9 @@ body.intro-active {
 }
 
 .tv-intro-frame {
-    position: relative;
+    position: fixed;
+    left: 0;
+    top: 0;
     width: 100vw;
     height: 100vh;
     padding: 22px;
@@ -805,9 +807,15 @@ body.intro-active {
     display: flex;
     align-items: center;
     justify-content: center;
-    transform-origin: center center;
-    transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.55s, border-radius 0.8s ease;
-    will-change: transform, opacity;
+    transition:
+        left 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        top 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        width 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        height 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.38s ease 0.82s;
+    will-change: left, top, width, height, opacity;
 }
 
 .tv-intro-screen {
