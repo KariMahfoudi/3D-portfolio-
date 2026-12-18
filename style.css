@@ -827,16 +827,18 @@ body.intro-active {
 
 .intro-meta {
     position: absolute;
-    top: calc(50% + 76px);
+    top: calc(50% + 125px);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    animation: intro-fade-up 0.65s ease forwards;
-    transition: opacity 0.3s ease;
+    animation: intro-fade-up 0.5s ease forwards;
+    transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+    will-change: transform, opacity;
 }
 
 .name-intro-overlay.is-swiping .intro-meta {
+    transform: translateX(-120vw);
     opacity: 0;
 }
 
@@ -908,11 +910,9 @@ body.intro-active .Hero-name h1 {
 @keyframes intro-fade-up {
     0% {
         opacity: 0;
-        transform: translateY(14px);
     }
     100% {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
