@@ -1230,7 +1230,30 @@ function initNameIntro() {
     }, { passive: true });
 }
 
+function initThemeToggle() {
+    const toggleBtn = document.getElementById('theme-toggle');
+    if (!toggleBtn || toggleBtn.dataset.initialized) return;
+    toggleBtn.dataset.initialized = 'true';
+
+    function applyTheme(isDark) {
+        document.body.classList.toggle('dark-mode', isDark);
+        toggleBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+    }
+
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'dark') {
+        applyTheme(true);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        const nextDark = !document.body.classList.contains('dark-mode');
+        applyTheme(nextDark);
+        localStorage.setItem('portfolio-theme', nextDark ? 'dark' : 'light');
+    });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
     initNameIntro();
     initAvatar();
     initMintSnapLogo();
@@ -1241,6 +1264,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    initThemeToggle();
     initNameIntro();
     initAvatar();
     initMintSnapLogo();

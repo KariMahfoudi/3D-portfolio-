@@ -200,17 +200,110 @@ body::before {
        
     }
 
-    .nav-logo {
-        height: 50px;
-        width: auto;
-        object-fit: contain;
-        display: block;
-        transition: transform 0.25s ease;
-    }
+body.dark-mode {
+    --bg-main: #0e0e10;
+    --bg-light: #17171b;
+    --text-dark: #f4f4f4;
+    --line-color: #2c2c32;
+}
 
-    .nav-logo:hover {
-        transform: scale(1.08);
-    }
+body.dark-mode::before,
+body.dark-mode .content-layer::before {
+    border-left-color: rgba(255, 255, 255, 0.08);
+    border-right-color: rgba(255, 255, 255, 0.08);
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+body.dark-mode .project-card:hover,
+body.dark-mode .project-card:hover .project-index::after,
+body.dark-mode .spec-item:hover {
+    background-color: #1f1f25;
+}
+
+body.dark-mode .social-card:hover {
+    background-color: #1f1f25;
+    color: var(--accent-orange);
+    border-color: var(--accent-orange);
+}
+
+body.dark-mode .btn-orange:hover,
+body.dark-mode .project-link:hover {
+    background-color: #f4f4f4;
+    color: #141414;
+}
+
+.theme-switch {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-track {
+    position: relative;
+    width: 78px;
+    height: 34px;
+    background-color: var(--bg-light);
+    border: 1.5px solid var(--line-color);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-switch:hover .theme-track {
+    border-color: var(--accent-orange);
+}
+
+.theme-icon {
+    position: relative;
+    z-index: 2;
+    width: 15px;
+    height: 15px;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.theme-sun {
+    color: #141414;
+}
+
+.theme-moon {
+    color: var(--text-dark);
+    opacity: 0.55;
+}
+
+body.dark-mode .theme-sun {
+    color: var(--text-dark);
+    opacity: 0.55;
+}
+
+body.dark-mode .theme-moon {
+    color: #141414;
+    opacity: 1;
+}
+
+.theme-thumb {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 28px;
+    height: 23px;
+    background-color: var(--accent-orange);
+    clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1;
+}
+
+body.dark-mode .theme-thumb {
+    transform: translateX(40px);
+}
 
 .blueprint-grid {
 
