@@ -1218,16 +1218,16 @@ function initNameIntro() {
         }, 950);
     }
 
-    const autoTimer = setTimeout(runSwipeTransition, 1050);
-
-    overlay.addEventListener('click', () => {
-        clearTimeout(autoTimer);
-        runSwipeTransition();
+    overlay.addEventListener('click', runSwipeTransition);
+    overlay.addEventListener('wheel', runSwipeTransition, { passive: true });
+    overlay.addEventListener('touchmove', runSwipeTransition, { passive: true });
+    window.addEventListener('keydown', (e) => {
+        if (started) return;
+        if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            runSwipeTransition();
+        }
     });
-    overlay.addEventListener('wheel', () => {
-        clearTimeout(autoTimer);
-        runSwipeTransition();
-    }, { passive: true });
 }
 
 function initThemeToggle() {
