@@ -63,4 +63,4 @@ To run this project locally:
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/KariMahfoudi/YOUR-REPO-NAME.git](https://github.com/KariMahfoudi/YOUR-REPO-NAME.git)
+   git clone [https://github.com/KariMahfoudi/3D-portfolio-.git)
