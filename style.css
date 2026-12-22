@@ -1001,32 +1001,209 @@ body.intro-active .Hero-name h1 {
 }
 
 @media (max-width: 768px) {
-    .intro-hero-name {
-        font-size: 2.6rem;
-        letter-spacing: 8px;
-        margin-right: -8px;
-    }
-}
-
-@media (max-width: 768px) {
     body::before,
     .content-layer::before {
         left: 16px;
         right: 16px;
         background-size: 50% 100%, 100% 200px;
     }
+
+    .top-bar {
+        grid-template-columns: auto 1fr auto;
+        height: auto;
+        min-height: 58px;
+        padding: 8px 10px;
+        gap: 6px;
+    }
+
+    .nav-brand,
+    .hud-nav {
+        border-right: none;
+    }
+
+    .theme-track {
+        width: 62px;
+        height: 28px;
+        padding: 0 7px;
+    }
+
+    .theme-icon {
+        width: 13px;
+        height: 13px;
+    }
+
+    .theme-thumb {
+        width: 22px;
+        height: 18px;
+        top: 3.5px;
+    }
+
+    body.dark-mode .theme-thumb {
+        transform: translateX(30px);
+    }
+
+    .nav-item {
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        padding: 4px 0;
+    }
+
+    .nav-links li:not(:last-child)::after {
+        width: 14px;
+        margin: 0 6px;
+    }
+
+    .nav-actions .btn-orange {
+        padding: 9px 11px;
+        font-size: 0.65rem;
+    }
+
+    .blueprint-grid {
+        grid-template-columns: 1fr;
+        margin: 0 16px;
+        background-size: 50% 100%;
+    }
+
+    #home-view {
+        position: relative;
+        top: auto !important;
+        padding-bottom: 16px;
+    }
+
+    .Hero-name {
+        margin-top: 12px;
+        padding: 24px 12px;
+    }
+
+    .Hero-name h1 {
+        font-size: 2.6rem;
+        letter-spacing: 8px;
+        margin-right: -8px;
+    }
+
+    .intro-name-wrap {
+        width: calc(100% - 32px);
+        padding: 0 12px;
+    }
+
+    .intro-hero-name {
+        font-size: 2.6rem;
+        letter-spacing: 8px;
+        margin-right: -8px;
+    }
+
+    .intro-meta {
+        top: calc(50% + 92px);
+    }
+
+    .intro-badge {
+        font-size: 0.78rem;
+        letter-spacing: 2.5px;
+        padding: 4px 12px;
+    }
+
+    .left-bio {
+        grid-column: 1 / -1;
+        min-height: auto;
+        padding: 24px 16px;
+        gap: 18px;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .avatar-container {
+        min-height: 250px;
+        height: 260px;
+    }
+
+    .skills-header {
+        width: 100%;
+        margin-left: 0;
+        border-left: none;
+        padding: 0 16px;
+        height: 44px;
+    }
+
+    .skills-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .Skills-list li {
+        flex: 0 0 50%;
+        height: 82px;
+        font-size: 0.95rem;
+    }
+
+    .content-layer {
+        margin-top: 24px;
+    }
+
+    .project-info {
+        padding: 20px 18px;
+        gap: 12px;
+    }
+
+    .project-top,
+    .project.top {
+        gap: 12px;
+    }
+
+    .project-index {
+        font-size: 1.35rem;
+        padding: 5px 10px;
+    }
+
+    .project-title {
+        font-size: 1.45rem;
+        letter-spacing: 1px;
+    }
+
+    .project-link {
+        padding: 9px 14px;
+        font-size: 0.7rem;
+    }
+
     .about-section,
     .contact-section {
         margin: 40px 16px 60px 16px;
     }
+
     .about-grid {
         grid-template-columns: 1fr;
     }
+
+    .about-card {
+        padding: 24px 18px;
+    }
+
+    .about-name {
+        font-size: 1.45rem;
+    }
+
+    .about-bio {
+        font-size: 0.95rem;
+    }
+
     .about-specs {
         border-left: none;
         border-top: 1px solid var(--line-color);
     }
+
     .social-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .social-card {
+        padding: 20px 12px;
+    }
+
+    .social-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .social-label {
+        font-size: 0.95rem;
     }
 }
