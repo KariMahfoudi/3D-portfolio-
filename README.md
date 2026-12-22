@@ -24,10 +24,6 @@
 
 ## Preview
 
-<!-- 
-  Replace the src path below with your screenshot file (e.g., ./assets/preview.png) 
-  or drag and drop an image directly into the GitHub README editor to generate a link.
--->
 <p align="center">
   <img src="assets/portfolio-preview.png" alt="Portfolio Preview Screenshot" width="100%" />
 </p>
@@ -36,12 +32,10 @@
 
 ## About the Project
 
-This is my personal **3D Workspace Portfolio**, built from scratch to showcase my projects, design work, and front-end development skills. Instead of heavy 3D assets that slow down the browser, it focuses on **lightweight wireframe geometry** and low memory overhead—so it runs smoothly even on laptops without a dedicated GPU.
-
+This is my personal **3D Workspace Portfolio**, built from scratch to showcase my projects, design work, and front-end development skills. Instead of heavy 3D assets that slow down the browser, it focuses on **lightweight wireframe geometry** and low memory overhead.
 ### Key Features
 - **Interactive 3D Scene:** Built with Three.js featuring responsive wireframe elements and smooth camera/cursor interaction.
 - **Performance First:** Optimized rendering and minimal memory footprint for fast load times across devices.
-- **Custom Branding:** Features a custom-built animated **MintSnap** logo.
 - **High-Contrast Minimal UI:** Dark theme (`#111111` / `#141414`) paired with orange accents (`#ff5b14`), using **Orbitron** and **JetBrains Mono** typography.
 - **Responsive Design:** Adapts cleanly across desktop, tablet, and mobile screens.
 
@@ -50,16 +44,16 @@ This is my personal **3D Workspace Portfolio**, built from scratch to showcase m
 ## Languages & Tools
 
 ### Languages & Core Technologies
-- **HTML5** — Semantic structure and layout
-- **CSS3** — Custom styling, dark UI theme, and responsive layout
-- **JavaScript (ES6+)** — Core logic, interactivity, and animations
-- **Three.js** — Lightweight WebGL 3D workspace and wireframe rendering
+- **HTML5** 
+- **CSS3** 
+- **JavaScript (ES6+)** 
+- **Three.js** 
 
 ### Tools & Deployment
-- **Visual Studio Code** — Code editor
-- **Git & GitHub** — Version control and repository hosting
-- **Vercel** — Hosting and continuous deployment
-- **Adobe Photoshop / Canva** — Graphic assets and visual editing
+- **Visual Studio Code** 
+- **Git & GitHub** 
+- **Vercel** 
+- **Adobe Photoshop / Canva** 
 
 ---
 
