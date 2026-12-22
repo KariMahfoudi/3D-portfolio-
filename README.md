@@ -25,8 +25,8 @@
 ## Preview
 
 <p align="center">
-  <img src="C:\Users\kimom\OneDrive\Images\Screenshots\Screenshot 2026-12-22 180109.png" alt="Portfolio Preview Screenshot" width="100%" />
-  <img src="C:\Users\kimom\OneDrive\Images\Screenshots\Screenshot 2026-12-22 180145.png" alt="Portfolio Preview Screenshot" width="100%" />
+  <img src="pics/previewWhite.png" alt="Portfolio Preview Screenshot" width="100%" />
+  <img src="pics/previewBlack.png" alt="Portfolio Preview Screenshot" width="100%" />
 </p>
 
 ---
