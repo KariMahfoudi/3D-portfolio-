@@ -4,8 +4,6 @@
 
   <!-- Live Demo & Repo Badges -->
   <p>
-    <a href="https://your-portfolio-url.vercel.app"><strong>View Live Demo »</strong></a>
-    ·
     <a href="https://github.com/KariMahfoudi/YOUR-REPO-NAME/issues">Report Bug</a>
     ·
     <a href="https://github.com/KariMahfoudi">GitHub Profile</a>
